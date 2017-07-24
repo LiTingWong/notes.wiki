@@ -1,7 +1,4 @@
 # Bind IOS App to AWS SNS service
-## What are we doing?
-we want to hook up your ios app with AWS sns service.
-
 ### General flow:
 1. have AWS account ready
 2. have an apple paid developer account ready
@@ -46,7 +43,7 @@ we want to hook up your ios app with AWS sns service.
 3. import provisioning profile to xcode  
     - in xCode, search for signin, import your provisioning profile
 
-#Trouble Shoot
+# Troubleshoot
 ## Can't reach localhost:8081
 Packger is running on the pc's localhost port 8081, we want to tell the app to connect to the debugger to this address.
 
