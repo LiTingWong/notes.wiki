@@ -1,0 +1,68 @@
+We will use React-Native-Push-Notification library to implement push notification on ios.
+
+## Installation
+In your project directory, run the command
+```
+npm install --save react-native-push-notification
+npm install --save aws-sdk
+react-native link
+```
+[react-native-push-notification](https://github.com/zo0r/react-native-push-notification), [aws-sdk](https://www.npmjs.com/package/aws-sdk)
+
+## Code
+Creaet a module, called `PushController`
+```
+import PushNotification from 'react-native-push-notification';
+import AWS from 'aws-sdk/dist/aws-sdk-react-native';
+
+const sns = new AWS.SNS({
+  'region': 'us-west-2',
+  accessKeyId: 'Your access key id',
+  secretAccessKey: 'your secret access key',
+});
+
+componentDidMount() {
+    PushNotification.configure({
+      onRegister: function(token) {
+        //craete a platfrom end point to this device
+        sns.createPlatformEndpoint({
+          PlatformApplicationArn: 'Your plartform application arn', 
+          Token: token.token
+        }, function(err, data) {
+          if (err) {
+            console.log(err);
+          }
+          else {
+            //Subscribe this device to a topic
+            sns.subscribe({
+              Protocol:  'application',
+              TopicArn: 'arn:aws:sns:us-west-2:236572239386:test-topic',
+              Endpoint: data.EndpointArn
+            }, function(err, data) {
+              if (err) console.log(err);
+              else {
+                console.log(data);
+              }
+            });
+          }
+        });
+      },
+      onNotification: function(notification) {
+        console.log( 'NOTIFICATION:', notification );
+        PushNotification.getApplicationIconBadgeNumber((num) => {
+          PushNotification.setApplicationIconBadgeNumber(notification.badge);
+        });
+      },
+    });
+  }
+```
+`onNotification` is only called when the app is in foreground. 
+
+### AWS
+1. Sample Payload
+```
+{
+"APNS_SANDBOX":"{\"aps\":{\"alert\":\"hi\",\"sound\":\"default\",\"badge\": 2}}"
+}
+```
+Need badge number to update the badge count on app. The badge count needs to be an int.
