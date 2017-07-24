@@ -10,7 +10,7 @@
 
 ### Create necessary certificates
 1. need Explicit App ID
-    - create your app within apple developer portal (Explicit App ID)
+    - create your app on apple developer portal (Explicit App ID)
     - bundle id recommend to use reverse host name with app name e.g. com.google.appname
     - enable push notification for this app
 2. need certification for the APP
