@@ -37,8 +37,7 @@
 1. Register your test device to Apple portal
     - device UDID: xcode, windows -> devices -> choose the deivce -> device identifier
 2. create provisioning profile
-    - apple developer portal -> provisioning profiles -> + -> profile name. bind
-      the App ID and Device
+    - apple developer portal -> provisioning profiles -> + -> profile name. bind the App ID and Device, choose a IOS development certificate
     - download the provisioning profile
 3. import provisioning profile to xcode  
     - in xCode, search for signin, import your provisioning profile
