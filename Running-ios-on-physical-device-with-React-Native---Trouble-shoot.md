@@ -4,11 +4,18 @@ Packger is running on the pc's localhost port 8081, we want to tell the app to c
 1. find the ip address of your pc
 on command line
 ```
-ifconfig | grep inet
+ifconfig | grep "inet " | grep -Fv 127.0.0.1 | awk '{print $2}'
+#grep -F: match fixed string -v: exclude
+#awk $2: the second token
 ```
 
 2. modify the url in RCTWebSocketExecutor.m
 ```
+# use 192.168.0.105 as PC IP as example
+#replace
+NSString *host = [[_bridge bundleURL] host] ?: @"localhost";
+
+#to 
 NSString *host = [[_bridge bundleURL] host] ?: @"192.168.0.105";
 ```
 
@@ -27,31 +34,6 @@ NSURL *jsCodeLocation;
 jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index.ios" fallbackResource:nil];
 ```
 [Reference](https://github.com/facebook/react-native/issues/6035)
-
-
-
-{
-"APNS_SANDBOX":"{\"aps\":  {\"sound\": \"default\", \"content-available\": 1} , \"payload\": \"hi\"}"
-}
-
-
-
-{
-  "APNS_SANDBOX":"aps": {
-    "alert": {
-      "body": "body 16:03:49.889",
-      "title": "title"
-    },
-    "badge": 1,
-    "sound": "default"
-  },
-  "payload": "{\"your-key\":\"your-value\"}"
-}
-
-
-{
-"APNS_SANDBOX":"{\"aps\":{\"alert\":\"hi\", \"sound\"nte: \"default\", \"badge\": 2}}"
-}
 
 
 {
