@@ -20,7 +20,8 @@ const sns = new AWS.SNS({
   accessKeyId: 'Your access key id',
   secretAccessKey: 'your secret access key',
 });
-
+```
+```
 componentDidMount() {
     PushNotification.configure({
       onRegister: function(token) {
