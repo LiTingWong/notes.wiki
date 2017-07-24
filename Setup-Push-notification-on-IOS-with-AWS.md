@@ -37,7 +37,7 @@ componentDidMount() {
             //Subscribe this device to a topic
             sns.subscribe({
               Protocol:  'application',
-              TopicArn: 'arn:aws:sns:us-west-2:236572239386:test-topic',
+              TopicArn: 'your topic arn',
               Endpoint: data.EndpointArn
             }, function(err, data) {
               if (err) console.log(err);
