@@ -9,11 +9,11 @@
 [Reference](http://docs.aws.amazon.com/sns/latest/dg/mobile-push-apns.html)
 
 ### Create necessary certificates
-2. need Explicit App ID
+1. need Explicit App ID
     - create your app within apple developer portal (Explicit App ID)
     - bundle id recommend to use reverse host name with app name e.g. com.google.appname
     - enable push notification for this app
-3. need certification for the APP
+2. need certification for the APP
     - need a certificate signin request
       - generate csr (certificate signin request) from keychain, this is a pair of public and private
       - keycahin access -> certificate assistant -> request a certificate from a certificate authority
@@ -25,11 +25,11 @@
         - upload the .csr -> download the certificate (.cer)
 
 ### Create Application Endpoint on AWS
-4. install the certificates to keycahin
+1. install the certificates to keycahin
     - click on the .cer files
-5. export the APS certificates from keychain as .p12 files
+2. export the APS certificates from keychain as .p12 files
     - right click on the certicates -> export -> choose .p12 file type
-6. create Application Endpoint on AWS
+3. create Application Endpoint on AWS
     - go to AWS console, log in to your IAM(if necessary)
     - SNS -> create Application Endpoint -> choose certificate (.per) -> load from file
 
