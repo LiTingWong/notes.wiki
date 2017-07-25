@@ -39,9 +39,10 @@
 2. create provisioning profile
     - apple developer portal -> provisioning profiles -> + -> profile name. bind the App ID and Device, choose a IOS development certificate
     - download the provisioning profile
-3. import provisioning profile to xcode  
-    - in xCode, search for signin, import your provisioning profile
-
+3. Setup identity 
+    - in General tab, put correct bundle identifier, and choose Automatically manage signin
+    - choose the team
+4. enable PushNotification and Background Modes -> Remote notification in Capabiillties
 # Troubleshoot
 ## Can't reach localhost:8081
 Packger is running on the pc's localhost port 8081, we want to tell the app to connect to the debugger to this address.
