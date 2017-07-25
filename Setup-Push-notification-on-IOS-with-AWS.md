@@ -13,6 +13,7 @@ react-native link
 if the above doesn't work, try the following in Xcode
 - add `RCTPushNotification.xcodeproj` to the project libraries
   - find the above file from `node_modules`->`react-native`->`Libraries`->`PushNotificationIOS`
+  - open Xcode, on the left pan, open locate the Libraries folder, drag the file to this folder
 - add `libRCTPushNotification.a`(in Xcode, Project structure -> Libraries -> `RCTPushNotification.xcodeproj`->`Products`) to `Link Binary With Libraries` under `Build Phases` (by dragging)
 ## Code
 Creaet a module, called `PushController`
