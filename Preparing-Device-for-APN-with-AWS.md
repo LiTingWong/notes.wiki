@@ -31,7 +31,7 @@
     - right click on the certicates -> export -> choose .p12 file type
 3. create Application Endpoint on AWS
     - go to AWS console, log in to your IAM(if necessary)
-    - SNS -> create Application Endpoint -> choose certificate (.per) -> load from file
+    - SNS -> create Application Endpoint -> choose certificate (.p12) -> load from file
 
 ### setup xCode to run the app
 1. Register your test device to Apple portal
