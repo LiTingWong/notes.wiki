@@ -38,12 +38,12 @@ add in AppDelegate.m
 ```
 NSURL *jsCodeLocation;
 
-//add the below 
+/**** add the below *******/ 
 [[RCTBundleURLProvider sharedSettings] setDefaults];
 #if DEBUG
   [[RCTBundleURLProvider sharedSettings] setJsLocation:@"192.168.0.105"];
 #endif
-
+/**************************/
 jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index.ios" fallbackResource:nil];
 ```
 [Reference](https://github.com/facebook/react-native/issues/6035)
