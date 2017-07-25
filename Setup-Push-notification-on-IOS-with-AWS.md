@@ -24,7 +24,7 @@ import AWS from 'aws-sdk/dist/aws-sdk-react-native';
 const sns = new AWS.SNS({
   'region': 'us-west-2',
   accessKeyId: 'Your access key id',
-  secretAccessKey: 'your secret access key',
+  secretAccessKey: 'your secret access key', //provided when a new access key is created
 });
 ```
 ```
