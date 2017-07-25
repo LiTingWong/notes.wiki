@@ -3,8 +3,8 @@ We will use React-Native-Push-Notification library to implement push notificatio
 ## Installation
 In your project directory, run the command
 ```
-npm install --save react-native-push-notification
 npm install --save aws-sdk
+npm install --save react-native-push-notification
 react-native link
 ```
 [react-native-push-notification](https://github.com/zo0r/react-native-push-notification), [aws-sdk](https://www.npmjs.com/package/aws-sdk)
