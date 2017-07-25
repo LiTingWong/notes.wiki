@@ -9,6 +9,11 @@ react-native link
 ```
 [react-native-push-notification](https://github.com/zo0r/react-native-push-notification), [aws-sdk](https://www.npmjs.com/package/aws-sdk)
 
+### Manual Installation
+if the above doesn't work, try the following in Xcode
+- add `RCTPushNotification.xcodeproj` to the project libraries
+  - find the above file from `node_modules`->`react-native`->`Libraries`->`PushNotificationIOS`
+- add `libRCTPushNotification.a`(in Xcode, Project structure -> Libraries -> `RCTPushNotification.xcodeproj`->`Products`) to `Link Binary With Libraries` under `Build Phases` (by dragging)
 ## Code
 Creaet a module, called `PushController`
 ```
