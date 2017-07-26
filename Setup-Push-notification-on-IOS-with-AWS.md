@@ -17,7 +17,7 @@ if the above doesn't work, try the following in Xcode
 - add `libRCTPushNotification.a`(in Xcode, Project structure -> Libraries -> `RCTPushNotification.xcodeproj`->`Products`) to `Link Binary With Libraries` under `Build Phases` (by dragging)
 ## Code
 Creaet a module, called `PushController`
-```
+```JavaScript
 import PushNotification from 'react-native-push-notification';
 import AWS from 'aws-sdk/dist/aws-sdk-react-native';
 
@@ -27,15 +27,15 @@ const sns = new AWS.SNS({
   secretAccessKey: 'your secret access key', //provided when a new access key is created
 });
 ```
-```
+```JavaScript
 componentDidMount() {
     PushNotification.configure({
-      onRegister: function(token) {
+      onRegister: (token) => {
         //craete a platfrom end point to this device
         sns.createPlatformEndpoint({
           PlatformApplicationArn: 'Your plartform application arn', 
           Token: token.token
-        }, function(err, data) {
+        }, (err, data) => {
           if (err) {
             console.log(err);
           }
@@ -45,7 +45,7 @@ componentDidMount() {
               Protocol:  'application',
               TopicArn: 'your topic arn',
               Endpoint: data.EndpointArn
-            }, function(err, data) {
+            }, (err, data) => {
               if (err) console.log(err);
               else {
                 console.log(data);
@@ -54,7 +54,7 @@ componentDidMount() {
           }
         });
       },
-      onNotification: function(notification) {
+      onNotification: (notification) => {
         console.log( 'NOTIFICATION:', notification );
         PushNotification.getApplicationIconBadgeNumber((num) => {
           PushNotification.setApplicationIconBadgeNumber(notification.badge);
@@ -66,7 +66,7 @@ componentDidMount() {
 `onNotification` is only called when the app is in foreground. 
 
 In AppDelegate.m
-```
+```JavaScript
 /*** add the import ***/
 #import <React/RCTPushNotificationManager.h>
 
