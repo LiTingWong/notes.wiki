@@ -107,9 +107,16 @@ In AppDelegate.m
 @end
 ```
 ### AWS
-1. Sample Payload
+1. Sample payload for publishing to endpoint
 ```
 {
+"APNS_SANDBOX":"{\"aps\":{\"alert\":\"hi\",\"sound\":\"default\",\"badge\": 2}}"
+}
+```
+2. Sample payload for publishing to topic
+```
+{
+"default": "hi", 
 "APNS_SANDBOX":"{\"aps\":{\"alert\":\"hi\",\"sound\":\"default\",\"badge\": 2}}"
 }
 ```
