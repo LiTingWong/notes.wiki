@@ -16,7 +16,7 @@ First of all, the app need to be registered on Apple portal. Then, we will obtai
 
 ### 2. Create certifications for the APP
 **Certificate signin request**  
-Creation of any certificate requires a certificate signin request. We will generate a certificate signin request (csr) from keychain.
+Creation of any certificate requires a certificate signin request. We will generate a certificate signin request (csr) from keychain. It is essentially, a pair of public and private key. When we create a certificate, the created certificate will be bound to the key pair in the `.csr`.
 - keycahin access -> certificate assistant -> request a certificate from a certificate authority
 - save the file and remember it's location  
 ---
@@ -32,7 +32,8 @@ We will need this certificate when we create a provisioning profile. This is req
 ## Create Application Endpoint on AWS
 1. install the certificates to keycahin
     - click on the .cer files
-2. export the APS certificates from keychain as .p12 files
+2. export the APS certificates from keychain as .p12 files . 
+Keychain automatically associate the private key from `.csr` to this certificate. So, when we export the certificate as `.p12`, it contains information for both certificate and the private key needed for authentication. 
     - right click on the certicates -> export -> choose .p12 file type
 3. create Application Endpoint on AWS
     - go to AWS console, log in to your IAM(if necessary)
