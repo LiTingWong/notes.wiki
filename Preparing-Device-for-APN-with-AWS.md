@@ -53,4 +53,4 @@ Keychain automatically associate the private key from `.csr` to this certificate
 3. Setup identity 
     - in General tab, put correct bundle identifier, and choose Automatically manage signin
     - choose the team
-4. enable PushNotification and Background Modes -> Remote notification in Capabiillties
+4. enable `PushNotification` and `Background Modes -> Remote notification` in Capabiillties
