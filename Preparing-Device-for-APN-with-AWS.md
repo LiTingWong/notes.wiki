@@ -30,14 +30,14 @@ We will need this certificate when we create a provisioning profile. This is req
 - the app is now associated with a push notification certificate. You can download the certificate for later importing to keychain. 
 
 ## Create Application Endpoint on AWS
-1. install the certificates to keycahin
-    - click on the .cer files
-2. export the APS certificates from keychain as .p12 files . 
+**1. install the certificates to keycahin**
+- click on the .cer files
+**2. export the APS certificates from keychain as .p12 files.**
 Keychain automatically associate the private key from `.csr` to this certificate. So, when we export the certificate as `.p12`, it contains information for both certificate and the private key needed for authentication. 
-    - right click on the certicates -> export -> choose .p12 file type
-3. create Application Endpoint on AWS
-    - go to AWS console, log in to your IAM(if necessary)
-    - SNS -> create Application Endpoint -> choose certificate (.p12) -> load from file
+- right click on the certicates -> export -> choose .p12 file type
+**3. create Application Endpoint on AWS**
+- go to AWS console, log in to your IAM(if necessary)
+- SNS -> create Application Endpoint -> choose certificate (.p12) -> load from file
 
 ## setup xCode to run the app
 1. Register your test device to Apple portal
