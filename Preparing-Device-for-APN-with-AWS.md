@@ -1,5 +1,5 @@
 # Bind IOS App to AWS SNS service
-## Prep:
+## Prep
 1. have AWS account ready
 2. have an apple paid developer account ready
 3. a physical device
