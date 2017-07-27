@@ -1,4 +1,7 @@
 # Bind IOS App to AWS SNS service
+## General Flow
+[[https://github.com/LiTingWong/notes/blob/master/wiki/PushNotification.png]]
+
 ## Prep
 1. have AWS account ready
 2. have an apple paid developer account ready
