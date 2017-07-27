@@ -23,7 +23,7 @@ Creation of any certificate requires a certificate signin request. We will gener
 **1. ios development certificate**  
 We will need this certificate when we create a provisioning profile. This is require to run your app on a physical device.
 - go to certificate -> "+" -> chooses type -> upload the .csr -> download the certificate (.cer) 
----
+
 **2. ios push notification certificate**
 - click on the APP id, edit -> scroll down to enable push notification -> create certification
 - upload the .csr -> download the certificate (.cer)
@@ -31,10 +31,12 @@ We will need this certificate when we create a provisioning profile. This is req
 
 ## Create Application Endpoint on AWS
 **1. install the certificates to keycahin**
-- click on the .cer files
-**2. export the APS certificates from keychain as .p12 files.**
+- click on the .cer files . 
+
+**2. export the APS certificates from keychain as .p12 files.**  
 Keychain automatically associate the private key from `.csr` to this certificate. So, when we export the certificate as `.p12`, it contains information for both certificate and the private key needed for authentication. 
 - right click on the certicates -> export -> choose .p12 file type
+
 **3. create Application Endpoint on AWS**
 - go to AWS console, log in to your IAM(if necessary)
 - SNS -> create Application Endpoint -> choose certificate (.p12) -> load from file
