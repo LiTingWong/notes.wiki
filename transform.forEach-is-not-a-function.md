@@ -4,8 +4,8 @@ I've been getting this error `transform.forEach is not a function` when trying t
 ### Solution
 After reading [this thread](https://github.com/facebook/react-native/issues/13765), I blamed the fault to conflicted node modules. I also read [this thread](https://github.com/facebook/react-native/issues/14648), then problem was solved with the following steps:
 
-1. remove the whole node_modules folder (`$ rm -rf node_modules`)
-2. `$ yearn install` I guess yearn have different strategy to install node modules, and avoid the conflict
+1. `$ rm -rf node_modules` remove the whole node_modules folder
+2. `$ yearn install` I guess yearn have different strategy to install node modules, which avoids the conflict
 3. `$ watchman watch-del-all` clear cache
 4. `$ npm start --reset-cache` 
 
