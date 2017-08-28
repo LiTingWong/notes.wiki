@@ -1,3 +1,28 @@
+In `navigation/reducer`
+```js
+import AppNavigator from 'AppNavigator.js'
+import { NavigationActions } from 'react-navigation';
+
+const initialState = AppNavigator.router.getStateForAction(NavigationActions.init());
+
+export function nav(state = initialState, action) {
+  const nextState = AppNavigator.router.getStateForAction(action, state);
+  return nextState || state;
+};
+```
+
+In `reducers`
+```js
+import { combineReducers } from 'redux'
+import { nav } from './navigation/reducers'
+
+const appStore = combineReducers({
+  nav,
+})
+
+export default appStore
+```
+
 Configure the Navigator in `AppNavigator.js`
 ```js
 const AppNavigator = TabNavigator({
@@ -77,27 +102,4 @@ function mapStateToProps(state) {
 export default connect(mapStateToProps, null )(App); //set `mapDispatcherToProps` as null to have `dispatch` in props
 ```
 
-In `navigation/reducer`
-```js
-import AppNavigator from 'AppNavigator.js'
-import { NavigationActions } from 'react-navigation';
 
-const initialState = AppNavigator.router.getStateForAction(NavigationActions.init());
-
-export function nav(state = initialState, action) {
-  const nextState = AppNavigator.router.getStateForAction(action, state);
-  return nextState || state;
-};
-```
-
-In `reducers`
-```js
-import { combineReducers } from 'redux'
-import { nav } from './navigation/reducers'
-
-const appStore = combineReducers({
-  nav,
-})
-
-export default appStore
-```
