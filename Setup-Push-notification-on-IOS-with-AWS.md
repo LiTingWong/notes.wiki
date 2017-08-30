@@ -15,6 +15,10 @@ if the above doesn't work, try the following in Xcode
   - find the above file from `node_modules`->`react-native`->`Libraries`->`PushNotificationIOS`
   - open Xcode, on the left pan, locate the Libraries folder, drag the file to this folder
 - add `libRCTPushNotification.a`(in Xcode, Project structure -> Libraries -> `RCTPushNotification.xcodeproj`->`Products`) to `Link Binary With Libraries` under `Build Phases` (by dragging)
+
+### Setup app
+in xcode -> `Capabilities` toggle on `Push Notification` and `Background Modes`
+
 ## Code
 Creaet a module, called `PushController`
 ```JavaScript
