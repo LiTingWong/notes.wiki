@@ -52,5 +52,5 @@ Keychain automatically associate the private key from `.csr` to this certificate
     - download the provisioning profile
 3. Setup identity 
     - in General tab, put correct bundle identifier, and choose Automatically manage signin
-    - choose the team
+    - choose the team (you might need to add the apple account to xcode if not already done so)
 4. enable `PushNotification` and `Background Modes -> Remote notification` in Capabiillties
