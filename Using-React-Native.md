@@ -22,7 +22,7 @@ ifconfig | grep "inet " | grep -Fv 127.0.0.1 | awk '{print $2}'
 #awk $2: the second token
 ```
 
-2. modify the url in RCTWebSocketExecutor.m
+2. modify the url in `node_modules/react-native/Libraries/WebSocket/RCTWebSocketExecutor.m`
 ```
 # use 192.168.0.105 as PC IP as example
 #replace
