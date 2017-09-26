@@ -6,7 +6,7 @@
 ---
 ### Tips
 - [Markdown tips](https://github.com/LiTingWong/notes/wiki/Markdown-tips)
-- [React Coding Guideilne](https://github.com/LiTingWong/notes/wiki/React-coding-guideilne)
+- [React Coding Learning](https://github.com/LiTingWong/notes/wiki/React-coding-guideilne)
 
 React Native Navigator
 - [Bind Navigator with Redux](https://github.com/LiTingWong/notes/wiki/React-Native-Navigator---Bound-with-Redux)
