@@ -11,11 +11,18 @@ document.querySelector("#<%=Rating1.ClientID %>")
 
 # AjaxControlTookit
 See [Ajax Control Toolkit repo](https://github.com/DevExpress/AjaxControlToolkit) for code. 
-When using AjaxControlTookit extnesion, set BehaviourID to reference the extension object in javascript.
+
+## Accessing Extension Behavior
+All extensoin extends the [Behavior class](https://docs.microsoft.com/en-us/previous-versions/bb311020%28v%3dvs.140%29). Behavior defines the extended functionality of a component. 
+>  The client behavior adds functionality to the browser's Document Object Model (DOM) elements. The extender control is then associated with one or more types of ASP.NET server controls to add the behavior to those server controls. - [Creating an Extender Control to Associate a Client Behavior with a Web Server Control](https://docs.microsoft.com/en-us/previous-versions/bb311020%28v%3dvs.140%29)
+
+To access the extenders js functionality, we'd use BehaviorID to get it's behaviour. 
+1. set BehaviouID when creating the extender 
 ```html
 <cc:CalendarExtender BehaviourID="abc"/>
 ```
+2. reference the extender's js functoinality using $find and BehaviorID. [$find](https://docs.microsoft.com/en-us/previous-versions/bb397441%28v%3dvs.140%29) is a shortcut of Sys.Application.findComponent Method.
 ```javascript
 $find(abc)
 ``` 
-[$find](https://docs.microsoft.com/en-us/previous-versions/bb397441%28v%3dvs.140%29) is a shortcut of Sys.Application.findComponent Method.
+
