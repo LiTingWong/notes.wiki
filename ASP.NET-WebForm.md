@@ -1,5 +1,6 @@
 # Page Lifecycle
-[Microsoft Docs](https://docs.microsoft.com/en-us/previous-versions/ms178472(v=vs.140)) 
+[Microsoft Docs](https://docs.microsoft.com/en-us/previous-versions/ms178472(v=vs.140)) has detail explanation on the page lifecycle in ASP.NEt framework.
+
 One thing to note is that validation happens after Page_load event. Use Page.isValid after page has loaded.
 > If the request is a postback, control event handlers are called. After that, the Validate method of all validator controls is called, which sets the IsValid property of individual validator controls and of the page. (There is an exception to this sequence: the handler for the event that caused validation is called after validation.)
 
