@@ -4,10 +4,15 @@
 - [Using React Native](https://github.com/LiTingWong/notes/wiki/Using-React-Native)
 
 ---
+
 ### Tips
 - [Markdown tips](https://github.com/LiTingWong/notes/wiki/Markdown-tips)
 - [React Coding Learning](https://github.com/LiTingWong/notes/wiki/React-coding-guideilne)
 
+#
+
+
+#### Redux Project
 React Native Navigator
 - [Bind Navigator with Redux](https://github.com/LiTingWong/notes/wiki/React-Native-Navigator---Bound-with-Redux)
 - [Pass Props to Tab Navigator](https://github.com/LiTingWong/notes/wiki/React-Navigator---Pass-Props-to-Tab-Navigator)
