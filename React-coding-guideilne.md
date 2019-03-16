@@ -67,7 +67,9 @@ Store primary component data (fetch payload, and it's communication data such as
 
 ### Ordering
 
-**Ordering for class extends React.Component:**
+**Ordering of methods for class that extends React.Component:**
+Keeping an neat ordering of methods will increase readability of code. We write codes in the below ordering that generally maps to react lifecycle.
+
 1. optional static methods
 2. constructor
 3. getChildContext
