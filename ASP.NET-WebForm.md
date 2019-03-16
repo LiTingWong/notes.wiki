@@ -1,7 +1,7 @@
 # Page Lifecycle
 [Microsoft Docs](https://docs.microsoft.com/en-us/previous-versions/ms178472(v=vs.140)) has detail explanation on the page lifecycle in ASP.NEt framework.
 
-One thing to note is that validation happens after Page_load event. Use Page.isValid after page has loaded.
+One thing to note is that validation happens after `Page_load` event. Use `Page.isValid` after page has loaded.
 > If the request is a postback, control event handlers are called. After that, the Validate method of all validator controls is called, which sets the IsValid property of individual validator controls and of the page. (There is an exception to this sequence: the handler for the event that caused validation is called after validation.)
 
 # Client Side Scripts
@@ -24,11 +24,11 @@ See [Ajax Client Side Lifecycle Events](https://docs.microsoft.com/en-us/previou
 >
 > So finally the answer: pageLoad is just a handy shortcut to Sys.Application.add_load().
 >
->With regards to its relationship to window.onload however, things start to get interesting. Essentially, MS needed window.onload to fire only after the init phase was complete. But you can't control when the browser will fire onload, as it's tied to "content loaded". This is known as "the window.onload problem":
+>With regards to its relationship to `window.onload` however, things start to get interesting. Essentially, MS needed window.onload to fire only after the init phase was complete. But you can't control when the browser will fire onload, as it's tied to "content loaded". This is known as "the window.onload problem":
 >
 > >onload event fires after all page content has loaded (including images and other binary content). If your page includes lots of images then you may see a noticeable lag before the page becomes active.
 >
->So, they just invented their own "special" function to fire at just the right time in their event life cycle and called it "pageLoad". And the trick that they used to kickoff this custom event life cycle was to place the call to Sys.Application.initialize() just before the closing </form> tag. The serverside runtime does this. Astute readers will note that this trick allowed MS to solve the window.onload problem, since any code you put into pageLoad will fire independent of binary content (w/ one rare catch for IE).  - [ref](https://stackoverflow.com/questions/602441/whats-the-different-between-asp-net-ajax-pageload-and-javascript-window-onloa)
+>So, they just invented their own "special" function to fire at just the right time in their event life cycle and called it "pageLoad". And the trick that they used to kickoff this custom event life cycle was to place the call to `Sys.Application.initialize()` just before the closing `</form>` tag. The serverside runtime does this. Astute readers will note that this trick allowed MS to solve the window.onload problem, since any code you put into pageLoad will fire independent of binary content (w/ one rare catch for IE).  - [ref](https://stackoverflow.com/questions/602441/whats-the-different-between-asp-net-ajax-pageload-and-javascript-window-onloa)
 
 
 ## Classes that inject js script to the page response
