@@ -16,10 +16,10 @@ See [Ajax Client Side Lifecycle Events](https://docs.microsoft.com/en-us/previou
 ### PageLoad
 > A couple things to note first. MS invented a sort of "clientside runtime object" called Sys.Application. It handles raising init, load, and unload events throughout the [clientside] lifespan of the page, as follows:
 >
-> Sys.Application.initialize() begins the init part of the life cycle. This initialize()s all clientside AJAX controls, after which they're ready to be interacted with programatically
-Sys.Application begins the load part of the life cycle, calling all handlers that have subscribed to this event
-Finally, it calls the global function pageLoad (if one is defined)
-Step 2) and 3) are repeated for every partial (ie AJAX + UpdatePanel) postback.
+> 1. `Sys.Application.initialize()` begins the init part of the life cycle. This `initialize()`s all clientside AJAX controls, after which they're ready to be interacted with programatically
+>2. `Sys.Application` begins the load part of the life cycle, calling all handlers that have subscribed to this event
+>3. Finally, it calls the global function `pageLoad` (if one is defined)
+>**Step 2) and 3) are repeated for every partial (ie AJAX + UpdatePanel) postback.**
 >
 > So finally the answer: pageLoad is just a handy shortcut to Sys.Application.add_load().
 >
