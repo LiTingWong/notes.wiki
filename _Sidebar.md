@@ -6,9 +6,9 @@
 ---
 
 ### Learning
-- [Markdown tips](https://github.com/LiTingWong/notes/wiki/Markdown-tips)
-- [React Coding Learning](https://github.com/LiTingWong/notes/wiki/React-coding-guideilne)
+- [React](https://github.com/LiTingWong/notes/wiki/React-coding-guideilne)
 - [ASP.NET WebForm](https://github.com/LiTingWong/notes/wiki/ASP.NET-WebForm)
+- [Markdown tips](https://github.com/LiTingWong/notes/wiki/Markdown-tips)
 
 #
 
