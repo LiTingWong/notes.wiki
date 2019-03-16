@@ -10,7 +10,7 @@ When writing presentational components, follow the order:
 2. stateless (functional) component 
 3. stateful component
 
-In generall, pure component performs a shallow props and state comparison which avoids re-rendering when props and states are the same. It has the fastest performance. However, it can potentially decrease the performance by unnecessarily looping through objects/arrays to perform the comparison. Therefore, if the component's props would always be different(e.g. comoplex data sturcture with new reference, pasisng new object), then there's no gain in using pure component. 
+In generall, pure component performs a shallow props and state comparison which avoids re-rendering when props and states are the same （it uses shouldComponentUpdate). It has the fastest performance. However, it can potentially decrease the performance by unnecessarily looping through objects/arrays to perform the comparison. Therefore, if the component's props would always be different(e.g. comoplex data sturcture with new reference, pasisng new object), then there's no gain in using pure component. 
 On the otherhand, functional component is simple and easy to understand, use it over stateful component. The two are similar in performance wise. 
 
 this [blog](https://medium.com/modus-create-front-end-development/component-rendering-performance-in-react-df859b474adc) explains in depth
