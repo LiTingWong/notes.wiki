@@ -25,6 +25,27 @@ Make sure focus is not lost and having proper order after operation. Common scen
 - When there's an expandable menu, and moving focus to the menu, exit the menu with `esc` make sure the focus is moved back to the menu header
 - When a submit button is pressed, focus should move to the first error caused field (and error should be read by screen reader, you can use `aria-describedby` to associate an error caused field to the error text, more on screen reader later)
 
+Some times you may want to have a wrapped-around focus order. For example, when having a pop up dialog, you may want the focus to cycle in the elements inside the dialog until the dialog is closed. To do this, you can use this trick:
+```html
+<script>
+$("#div1").on("focus", function(){
+  $("#submit").focus();
+});
+
+$("#div2").on("focus", function(){
+  $("#close").focus();
+});
+</script>
+<div id="dialog">
+  <div tabindex=-1 id='div1'/>
+  <button id="close">close dialog</button>
+  <button id="submit">submit>button</button>
+  <div tabindex=-1 id='div2'/>
+</div>
+```
+
+
+ 
 
 ### `tabindex`
 - Use `tabindex=-1` to make an element pro grammatically focus-able (but not reachable via tabbing)
