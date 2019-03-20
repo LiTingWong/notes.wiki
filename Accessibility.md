@@ -20,8 +20,13 @@ Color should have a contrast ratio of 4:5:1. [WCAG](https://www.w3.org/WAI/WCAG2
 Google chrome developer tool have handy features that let you compare color contrast of selected color.
 
 ## Keyboard Focus
+Make sure focus is not lost and having proper order after operation. Common scenarios that will cause an illogical order:
+- if a page has a dialog that has content in an `iframe`, by default browser won't tab into `iframe`, and can cause focus to stuck or not logical
+- When there's an expandable menu, and moving focus to the menu, exit the menu with `esc` make sure the focus is moved back to the menu header
+- When a submit button is pressed, focus should move to the first error caused field (and error should be read by screen reader, you can use `aria-describedby` to associate an error caused field to the error text, more on screen reader later)
+
+
 ### `tabindex`
-- Make sure focus is not lost
 - Use `tabindex=-1` to make an element pro grammatically focus-able (but not reachable via tabbing)
 - Use `tabindex=0` to make an usually not focusable element able to receive focus, such as `<div>`
 - `tabindex` greater than 0 will disrupt the tabbing order of the page, it should not be used.
@@ -88,3 +93,5 @@ For element with different purpose, some roles are predefined for use, such as `
 ### table `summary`
 For tables, use `role=table` and supply [caption and summary](https://www.w3.org/WAI/tutorials/tables/caption-summary/) to indicate the purpose of a table. If a table is for layout purpose, use `role=presentation` to indicate it's not a table that need to be read.
 
+### `aria-expanded`
+[Using aria-expanded to indicate the state of a collapsible element](https://www.w3.org/WAI/GL/wiki/Using_aria-expanded_to_indicate_the_state_of_a_collapsible_element)
