@@ -14,6 +14,7 @@ setup file describes what we expect windows installer to do and provides the fil
 see [Commnad line options](https://docs.microsoft.com/en-us/windows/desktop/Msi/command-line-options)
 
 ---
+## Introduction to the basis
 
 Assigning `id='*'` will instruct wix to auto generate a new GUID, this only works for Package Code.
 ```xml
@@ -29,10 +30,6 @@ Assigning `id='*'` will instruct wix to auto generate a new GUID, this only work
 
      <Media Id='1' Cabinet='Sample.cab' EmbedCab='yes' DiskPrompt='CD-ROM #1' />
      <Property Id='DiskPrompt' Value="Acme's Foobar 1.0 Installation [1]" />
-     <Directory Id='TARGETDIR' Name='SourceDir'>
-       <Directory Id='ProgramFilesFolder' Name='PFiles'>
-        <Directory Id='Acme' Name='Acme'>
-        <Directory Id='INSTALLDIR' Name='Foobar 1.0'>
 ```
 ### Media
 Specify the media we want to install from. `EmbedCab='yes'` indicate we want the cabinet(archive) of our installation files to become part of the .msi package resulting in a single, self-contained file. 
