@@ -10,10 +10,12 @@ setup file describes what we expect windows installer to do and provides the fil
 
 ## Running the msi with command line
 `msiexec /i SampleFirst.msi /l*v SampleFirst.log`: install with logging on
+
 `msiexec /x SampleFirst.msi`: remove the program
+
 see [Commnad line options](https://docs.microsoft.com/en-us/windows/desktop/Msi/command-line-options)
 
----
+
 ## Introduction to the basis
 
 Assigning `id='*'` will instruct wix to auto generate a new GUID, this only works for Package Code.
